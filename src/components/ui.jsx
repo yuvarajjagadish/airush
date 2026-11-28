@@ -24,6 +24,7 @@ const SCENES = {
   report: { a: [30, 30, 1],    b: [80, 60, 1],   c: [50, 100, 0.8], hue: 'split' },
   final:  { a: [50, 25, 1.3],  b: [10, 90, 0.9], c: [90, 85, 0.9], hue: 'blue' },
   workload: { a: [35, 20, 1.25], b: [85, 55, 0.9], c: [15, 90, 0.85], hue: 'blue' },
+  arena: { a: [50, 18, 1.35], b: [12, 78, 0.9], c: [88, 82, 0.85], hue: 'arena' },
 };
 
 const HUES = {
@@ -32,6 +33,7 @@ const HUES = {
   dusk:  ['#C2410C', '#7C2D12', '#FF6B2C'],
   split: ['#FF6B2C', '#0071C5', '#FFB547'],
   blue:  ['#0071C5', '#00C7FD', '#FF6B2C'],
+  arena: ['#006AFF', '#8A5CFF', '#00C7FD'],
 };
 
 export function Background({ screen }) {

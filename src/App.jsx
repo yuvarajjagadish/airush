@@ -7,6 +7,7 @@ import Game from './screens/Game';
 import Results from './screens/Results';
 import Final from './screens/Final';
 import Workload from './screens/Workload';
+import Arena from './screens/Arena';
 
 const IDLE_MS = 90000;
 const page = {
@@ -40,7 +41,7 @@ export default function App() {
     return () => { clearTimeout(idle.current); evs.forEach((e) => window.removeEventListener(e, arm)); };
   }, [screen, restart]);
 
-  const bg = screen === 'game' ? (mode === 'ai' ? 'final' : 'date') : screen === 'results' ? 'report' : screen === 'workload' ? 'workload' : screen;
+  const bg = screen === 'game' ? (mode === 'ai' ? 'final' : 'date') : screen === 'results' ? 'report' : screen === 'workload' ? 'workload' : screen === 'arena' ? 'arena' : screen;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -54,13 +55,15 @@ export default function App() {
             <button className={screen === 'intro' ? 'active' : ''} onClick={restart}>HOME</button>
             <button className={screen === 'game' ? 'active' : ''} onClick={() => go('game')}>EXPERIENCE</button>
             <button className={screen === 'workload' ? 'active' : ''} onClick={() => go('workload')}>WORKLOAD INTELLIGENCE</button>
+            <button className={screen === 'arena' ? 'active' : ''} onClick={() => go('arena')}>AI PC ARENA</button>
           </nav>
           <button className="sound" onClick={() => setSoundOn((s) => !s)} aria-label={sound ? 'Mute sound' : 'Turn sound on'}>{sound ? '🔊' : '🔇'}</button>
         </header>
-        <main className={`stage ${screen === 'workload' ? 'stage-wide' : ''}`}>
+        <main className={`stage ${screen === 'workload' || screen === 'arena' ? 'stage-wide' : ''}`}>
           <AnimatePresence mode="wait">
             <motion.section key={screen} className="screen" {...page}>
-              {screen === 'intro' && <Intro onStart={() => go('game')} onWorkload={() => go('workload')} />}
+              {screen === 'intro' && <Intro onStart={() => go('game')} onWorkload={() => go('workload')} onArena={() => go('arena')} />}
+              {screen === 'arena' && <Arena />}
               {screen === 'game' && <Game onMode={setMode} onFinish={(r) => { setResults(r); go('results'); }} />}
               {screen === 'results' && <Results results={results} onPick={(p) => { setPersona(p); go('final'); }} />}
               {screen === 'final' && <Final persona={persona} onRestart={restart} />}
