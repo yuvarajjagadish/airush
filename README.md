@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # AI Rush
 
 **Same task. Two laptops. Feel the difference.**
@@ -40,6 +39,3 @@ The production build is written to `dist/`.
 4. Deploy the project.
 
 No environment variables or backend services are required. Vercel can also deploy subsequent commits from the connected GitHub repository.
-=======
-# airush
->>>>>>> 9f232320f8efda3979475520568efb90914e7832

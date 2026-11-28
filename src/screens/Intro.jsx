@@ -8,7 +8,7 @@ const STEPS = [
   ['🏆', 'See which one', 'actually wins', 'win'],
 ];
 
-export default function Intro({ onStart }) {
+export default function Intro({ onStart, onWorkload }) {
   const start = () => { sfx.tap(); buzz(); onStart(); };
   return (
     <div className="intro">
@@ -33,6 +33,7 @@ export default function Intro({ onStart }) {
 
       <motion.div className="hero-cta" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1 }}>
         <Cta onClick={start} className="xl">Start the rush ⚡</Cta>
+        {onWorkload && <button className="workload-home-link" onClick={onWorkload}>Discover your AI workload <span>→</span></button>}
         <div className="microcopy"><span className="live" /> 4 tasks · 90 seconds · No login</div>
       </motion.div>
     </div>

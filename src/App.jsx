@@ -6,6 +6,7 @@ import Intro from './screens/Intro';
 import Game from './screens/Game';
 import Results from './screens/Results';
 import Final from './screens/Final';
+import Workload from './screens/Workload';
 
 const IDLE_MS = 90000;
 const page = {
@@ -39,7 +40,7 @@ export default function App() {
     return () => { clearTimeout(idle.current); evs.forEach((e) => window.removeEventListener(e, arm)); };
   }, [screen, restart]);
 
-  const bg = screen === 'game' ? (mode === 'ai' ? 'final' : 'date') : screen === 'results' ? 'report' : screen;
+  const bg = screen === 'game' ? (mode === 'ai' ? 'final' : 'date') : screen === 'results' ? 'report' : screen === 'workload' ? 'workload' : screen;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -49,15 +50,21 @@ export default function App() {
           <button className="logo" onClick={restart} aria-label="Restart AI Rush">
             <span className="logo-mark">⚡</span><span>AI<b>Rush</b></span>
           </button>
+          <nav className="topnav" aria-label="Primary navigation">
+            <button className={screen === 'intro' ? 'active' : ''} onClick={restart}>HOME</button>
+            <button className={screen === 'game' ? 'active' : ''} onClick={() => go('game')}>EXPERIENCE</button>
+            <button className={screen === 'workload' ? 'active' : ''} onClick={() => go('workload')}>WORKLOAD INTELLIGENCE</button>
+          </nav>
           <button className="sound" onClick={() => setSoundOn((s) => !s)} aria-label={sound ? 'Mute sound' : 'Turn sound on'}>{sound ? '🔊' : '🔇'}</button>
         </header>
-        <main className="stage">
+        <main className={`stage ${screen === 'workload' ? 'stage-wide' : ''}`}>
           <AnimatePresence mode="wait">
             <motion.section key={screen} className="screen" {...page}>
-              {screen === 'intro' && <Intro onStart={() => go('game')} />}
+              {screen === 'intro' && <Intro onStart={() => go('game')} onWorkload={() => go('workload')} />}
               {screen === 'game' && <Game onMode={setMode} onFinish={(r) => { setResults(r); go('results'); }} />}
               {screen === 'results' && <Results results={results} onPick={(p) => { setPersona(p); go('final'); }} />}
               {screen === 'final' && <Final persona={persona} onRestart={restart} />}
+              {screen === 'workload' && <Workload onFinishPersona={(p) => { setPersona(p); go('final'); }} />}
             </motion.section>
           </AnimatePresence>
         </main>
